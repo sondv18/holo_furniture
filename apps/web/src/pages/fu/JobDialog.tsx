@@ -6,7 +6,7 @@ import { itemSchedulable } from '@furniture/shared';
 import { api, errMsg } from '../../lib/api.ts';
 import { toast } from '../../lib/store.ts';
 import { t } from '../../lib/i18n.ts';
-import { Alert, Button, Checkbox, Field, Input, Modal, MoneyInput, Select, Textarea } from '../../components/ui.tsx';
+import { Alert, Button, Checkbox, Field, Input, LocalDateTimeInput, Modal, MoneyInput, Select, Textarea } from '../../components/ui.tsx';
 import { ItemStatusBadge, dtl, fromLocalInput, toLocalInput, type JobRow, type OrderItem, type TeamRow } from './common.tsx';
 
 function nextSlot(): number {
@@ -81,10 +81,10 @@ export function JobDialog({ orderId, items, onClose }: { orderId: string; items:
           </Select>
         </Field>
         <Field label={t('Bắt đầu (giờ máy)')}>
-          <Input type="datetime-local" value={start} onChange={(e) => setStart(e.target.value)} />
+          <LocalDateTimeInput value={start} onChange={setStart} />
         </Field>
         <Field label={t('Kết thúc (giờ máy)')}>
-          <Input type="datetime-local" value={end} onChange={(e) => setEnd(e.target.value)} />
+          <LocalDateTimeInput value={end} onChange={setEnd} />
         </Field>
         <Field label={t('Chi phí dự kiến (công, xe)')}>
           <MoneyInput value={cost} onChange={setCost} />
@@ -171,10 +171,10 @@ export function RescheduleDialog({ job, onClose }: { job: JobRow; onClose: () =>
           </Select>
         </Field>
         <Field label={t('Bắt đầu (giờ máy)')}>
-          <Input type="datetime-local" value={start} onChange={(e) => setStart(e.target.value)} />
+          <LocalDateTimeInput value={start} onChange={setStart} />
         </Field>
         <Field label={t('Kết thúc (giờ máy)')}>
-          <Input type="datetime-local" value={end} onChange={(e) => setEnd(e.target.value)} />
+          <LocalDateTimeInput value={end} onChange={setEnd} />
         </Field>
         <Field label={t('Lý do đổi lịch *')} className="md:col-span-2">
           <Input value={reason} onChange={(e) => setReason(e.target.value)} />

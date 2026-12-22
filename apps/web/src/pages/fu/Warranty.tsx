@@ -7,7 +7,7 @@ import { api, errMsg } from '../../lib/api.ts';
 import { money } from '../../lib/format.ts';
 import { toast, useApp } from '../../lib/store.ts';
 import { t } from '../../lib/i18n.ts';
-import { Badge, Button, Field, Input, Modal, MoneyInput, PageHeader, Select, Table, Textarea } from '../../components/ui.tsx';
+import { Badge, Button, Field, Input, LocalDateTimeInput, Modal, MoneyInput, PageHeader, Select, Table, Textarea } from '../../components/ui.tsx';
 import { CLAIM_STATUS_LABEL, dtl, fromLocalInput, lbl, toLocalInput, type ClaimRow, type TeamRow } from './common.tsx';
 
 export default function Warranty() {
@@ -136,10 +136,10 @@ function SchedDialog({ claim, onClose, onDone }: { claim: ClaimRow; onClose: () 
           </Select>
         </Field>
         <Field label={t('Bắt đầu (giờ máy)')}>
-          <Input type="datetime-local" value={start} onChange={(e) => setStart(e.target.value)} />
+          <LocalDateTimeInput value={start} onChange={setStart} />
         </Field>
         <Field label={t('Kết thúc (giờ máy)')}>
-          <Input type="datetime-local" value={end} onChange={(e) => setEnd(e.target.value)} />
+          <LocalDateTimeInput value={end} onChange={setEnd} />
         </Field>
         <Field label={t('Ghi chú')} className="md:col-span-2">
           <Input value={note} onChange={(e) => setNote(e.target.value)} />

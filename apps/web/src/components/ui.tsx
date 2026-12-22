@@ -4,6 +4,7 @@ import { forwardRef, useEffect, useRef, useState, type ButtonHTMLAttributes, typ
 import { X } from 'lucide-react';
 import { formatNumber, parseMoney, parseQty, formatQty } from '@furniture/shared';
 import { t } from '../lib/i18n.ts';
+import { HOUR_OPTIONS, joinHHMM, minuteOptions, splitHHMM } from '../lib/time24.ts';
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
 
@@ -46,6 +47,42 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
     />
   );
 });
+
+/** Ô chọn giờ 24h (giờ + phút), giá trị "HH:MM". Không dùng <input type="time"> vì trình duyệt tiếng Việt hiện kiểu 12 giờ (SA / CH). */
+export function TimeInput({ value, onChange, step = 15, disabled, className }: { value: string; onChange: (v: string) => void; step?: number; disabled?: boolean; className?: string }) {
+  const { h, m } = splitHHMM(value);
+  const sel = 'h-10 min-w-0 flex-1 rounded-md border border-slate-300 bg-white px-2 text-sm tabular-nums outline-none focus:border-brand-500 disabled:bg-slate-100';
+  return (
+    <div className={cx('flex items-center gap-1', fullUnlessWidth(className), className)}>
+      <select aria-label={t('Giờ')} className={sel} disabled={disabled} value={HOUR_OPTIONS[h]} onChange={(e) => onChange(joinHHMM(Number(e.target.value), m))}>
+        {HOUR_OPTIONS.map((o) => (
+          <option key={o} value={o}>
+            {o}
+          </option>
+        ))}
+      </select>
+      <span className="text-slate-500">:</span>
+      <select aria-label={t('Phút')} className={sel} disabled={disabled} value={String(m).padStart(2, '0')} onChange={(e) => onChange(joinHHMM(h, Number(e.target.value)))}>
+        {minuteOptions(step, m).map((o) => (
+          <option key={o} value={o}>
+            {o}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+/** Ngày + giờ 24h, giá trị chuỗi "YYYY-MM-DDTHH:MM" như datetime-local (thay <input type="datetime-local"> hiện SA / CH). */
+export function LocalDateTimeInput({ value, onChange, step = 15 }: { value: string; onChange: (v: string) => void; step?: number }) {
+  const [day = '', time = '00:00'] = (value ?? '').split('T');
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <Input type="date" className="w-40" value={day} onChange={(e) => e.target.value && onChange(`${e.target.value}T${time}`)} />
+      <TimeInput className="w-32" value={time} step={step} onChange={(v) => day && onChange(`${day}T${v}`)} />
+    </div>
+  );
+}
 
 export function Textarea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return <textarea {...props} className={cx('w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30', props.className)} />;

@@ -281,6 +281,7 @@ const en: Record<string, string> = {
   'Mọi trạng thái': 'Any status',
   'Tuần này chưa có lịch. Xếp lịch trong màn chi tiết đơn nội thất.': 'No jobs this week. Schedule jobs from the furniture order details.',
   'Giờ': 'Time',
+  'Phút': 'Minute',
   'Việc': 'Job',
   'Thêm đội': 'Add team',
   'Chưa có đội lắp đặt': 'No installation teams yet',
