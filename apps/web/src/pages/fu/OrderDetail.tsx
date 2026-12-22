@@ -25,6 +25,7 @@ import {
   PAY_KIND_LABEL,
   Progress,
   dims,
+  dl,
   dtl,
   fromLocalDate,
   itemStatusLabel,
@@ -178,10 +179,10 @@ export default function OrderDetail() {
             { key: 'q', header: t('Số lượng'), align: 'right', render: (r) => `${qty(r.qtyMilli)}` },
             { key: 's', header: t('Trạng thái'), render: (r) => <ItemStatusBadge s={r.status} /> },
             { key: 'k', header: t('Nguồn hàng'), render: (r) => [supplyLabel(r.supplyKind), r.supplierName].filter(Boolean).join(' · ') },
-            { key: 'e', header: t('Dự kiến có hàng'), render: (r) => dtl(r.expectedAt) },
-            { key: 'v', header: t('Giá trị'), align: 'right', render: (r) => money(r.lineTotalMinor) },
-            ...(can('reports.view') ? [{ key: 'c', header: t('Giá vốn'), align: 'right' as const, render: (r: OrderItem) => money(r.actualCostMinor ?? r.plannedCostMinor) }] : []),
-            { key: 'w', header: t('Bảo hành đến'), render: (r) => (r.warrantyUntil ? dtl(r.warrantyUntil) : '') },
+            { key: 'e', header: t('Dự kiến có hàng'), render: (r) => dl(r.expectedAt) },
+            { key: 'v', header: t('Giá trị'), align: 'right', render: (r) => <span className="whitespace-nowrap">{money(r.lineTotalMinor)}</span> },
+            ...(can('reports.view') ? [{ key: 'c', header: t('Giá vốn'), align: 'right' as const, render: (r: OrderItem) => <span className="whitespace-nowrap">{money(r.actualCostMinor ?? r.plannedCostMinor)}</span> }] : []),
+            { key: 'w', header: t('Bảo hành đến'), render: (r) => <span className="whitespace-nowrap">{r.warrantyUntil ? dl(r.warrantyUntil) : ''}</span> },
             {
               key: 'a',
               header: '',
@@ -656,7 +657,7 @@ function ClaimDialog({ item, onClose, onDone }: { item: OrderItem; onClose: () =
         </Button>
       }
     >
-      <div className="mb-2 text-sm text-slate-500">{item.warrantyUntil ? t('Bảo hành đến {d}', { d: dtl(item.warrantyUntil) }) : t('Hạng mục không có bảo hành')}</div>
+      <div className="mb-2 text-sm text-slate-500">{item.warrantyUntil ? t('Bảo hành đến {d}', { d: dl(item.warrantyUntil) }) : t('Hạng mục không có bảo hành')}</div>
       <Field label={t('Lỗi khách báo *')}>
         <Textarea autoFocus rows={3} value={issue} onChange={(e) => setIssue(e.target.value)} />
       </Field>

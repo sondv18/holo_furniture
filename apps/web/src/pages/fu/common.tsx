@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Kiểu dữ liệu và nhãn dùng chung cho các màn nội thất.
-import { formatDateTime, ITEM_STATUS_NAMES, PRICE_BASIS_NAMES, SUPPLY_KIND_NAMES, type ItemStatus, type PriceBasis, type SupplyKind } from '@furniture/shared';
+import { formatDate, formatDateTime, ITEM_STATUS_NAMES, PRICE_BASIS_NAMES, SUPPLY_KIND_NAMES, type ItemStatus, type PriceBasis, type SupplyKind } from '@furniture/shared';
 import { t } from '../../lib/i18n.ts';
 import { Badge } from '../../components/ui.tsx';
 
@@ -8,6 +8,8 @@ import { Badge } from '../../components/ui.tsx';
 export const localTz = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 /** Hiển thị ngày giờ theo giờ máy. */
 export const dtl = (v: number | null | undefined) => (v ? formatDateTime(v, localTz()) : '—');
+/** Hiển thị ngày (không giờ) theo giờ máy: hạn bảo hành, ngày dự kiến có hàng. */
+export const dl = (v: number | null | undefined) => (v ? formatDate(v, localTz()) : '—');
 const pad = (n: number) => String(n).padStart(2, '0');
 /** Mili-giây UTC → giá trị ô datetime-local (giờ máy). */
 export function toLocalInput(ms: number): string {
