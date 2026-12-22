@@ -1,0 +1,72 @@
+HOLO Furniture - HƯỚNG DẪN NHANH
+============================
+
+1. KHỞI ĐỘNG
+   - Bấm biểu tượng "HOLO Furniture" trên màn hình. Cửa sổ bán hàng tự mở.
+   - Biểu tượng nhỏ ở khay hệ thống (góc phải thanh tác vụ): bấm đúp để mở lại
+     màn hình bán hàng; chuột phải để Sao lưu ngay / Mở thư mục dữ liệu / Thoát.
+   - Muốn dùng Chrome thay cửa sổ bán hàng: chuột phải biểu tượng khay > Mở bằng
+     trình duyệt (hoặc Sao chép địa chỉ rồi dán vào trình duyệt). Chỉ mở được trên
+     chính máy này; máy khác/điện thoại muốn vào thì dùng bản cài máy chủ (VPS).
+   - Lần đầu: nhập tên cửa hàng, tạo tài khoản chủ cửa hàng (mật khẩu + mã PIN).
+
+2. BÁN HÀNG
+   - Mở ca: nhập tiền mặt đầu ca (bắt buộc trước khi bán).
+   - Quét mã vạch hoặc gõ tên hàng (không cần dấu). Enter để thêm.
+   - Bán số lẻ (1,5 kg; 2,5 m): sửa ô số lượng rồi Enter.
+   - Phím tắt:  F1 về màn bán hàng   F2 đơn mới      F3 tìm hàng
+                F4 chọn khách        F8 giảm giá đơn F9 thanh toán
+                F10 in lại đơn trước Ctrl+Tab chuyển đơn
+                ↑↓ chọn dòng, + / - đổi số lượng, Delete xóa dòng
+   - Thanh toán: tiền mặt (tự tính tiền thừa), chuyển khoản (hiện mã VietQR),
+     thẻ, kết hợp, hoặc ghi nợ cho khách đã chọn.
+   - Giảm giá / sửa giá / ghi nợ vượt hạn mức / hủy đơn: nếu vượt quyền,
+     quản lý nhập PIN để duyệt.
+
+3. KẾT CA
+   - Menu "Ca làm việc" > Kết ca > nhập tiền mặt đếm thực tế. Lệch thì ghi chú.
+   - Phiếu kết ca được in, dữ liệu tự động sao lưu.
+
+4. HÀNG HÓA & KHO
+   - Sản phẩm: mỗi sản phẩm có đơn vị gốc (Cái, Bộ, Tấm, Mét...) và có thể thêm
+     đơn vị quy đổi (Kiện = 20 Tấm, Cuộn = 50 Mét, Hộp = 20 Cái), mỗi đơn vị một mã vạch,
+     giá lẻ, giá đối tác (kiến trúc sư, nhà thầu), giá đại lý. Đánh dấu Hàng mẫu trưng bày
+     để theo dõi trong báo cáo Tồn hàng mẫu.
+   - Giao hàng: ở màn Bán hàng chọn "Giao tận nơi", chọn công trình. Vào "Giao hàng"
+     lập phiếu giao (xe, tài xế, phí), giao xong bấm "Xác nhận đã giao" mới trừ kho.
+   - Công nợ: Khách hàng > chọn khách > Thu nợ / Đối chiếu công nợ / Công trình.
+   - Nhập từ Excel: tải file mẫu, điền, xem trước rồi nhập.
+   - Nhập hàng: tạo phiếu > Xác nhận nhập kho (giá vốn tự tính bình quân).
+   - Kiểm kê: tạo phiếu, quét/nhập số đếm, Chốt kiểm kê.
+   - In tem mã vạch: chọn hàng > In; tem mở trong trình duyệt để chọn máy in tem.
+
+4b. CÔNG TRÌNH, BÁO GIÁ, ĐƠN NỘI THẤT
+   - Menu "Công trình & báo giá" > Thêm công trình (gắn khách, địa chỉ) > bấm vào
+     công trình để mở hồ sơ.
+   - Tab Đo đạc: thêm số đo từng hạng mục (rộng x cao x sâu, mm), chất liệu, màu,
+     mẫu; thêm ảnh hiện trường.
+   - Tab Báo giá: "Báo giá mới" lấy sẵn các số đo; chọn cách tính (cái/bộ, m²,
+     mét dài), đơn giá, nguồn hàng. Gửi khách > Duyệt thiết kế > Khách chốt báo giá
+     > Lên đơn đặt. Muốn đổi sau khi chốt: Tạo phiên bản mới.
+   - Đơn nội thất: Thu cọc (cần mở ca), cập nhật tiến độ từng hạng mục (đặt nhà
+     cung cấp / đang sản xuất / sẵn sàng), thêm phát sinh (quản lý duyệt),
+     Xếp lịch giao / lắp, Nghiệm thu, cuối cùng Quyết toán (phần còn thiếu ghi
+     vào công nợ công trình).
+   - Lịch giao lắp: xem lịch theo tuần của từng đội; giờ theo giờ của máy.
+   - Bảo hành: tiếp nhận từ hạng mục đã nghiệm thu (trong màn chi tiết đơn),
+     xếp lịch sửa, ghi kết quả; hết hạn bảo hành thì phí sửa ghi công nợ.
+
+5. SAO LƯU - RẤT QUAN TRỌNG
+   - Phần mềm tự sao lưu mỗi ngày, khi kết ca và khi thoát.
+   - Hãy vào "Sao lưu & khôi phục" đặt THƯ MỤC SAO LƯU NGOÀI (USB, ổ khác hoặc
+     thư mục OneDrive/Google Drive) để không mất dữ liệu khi hỏng ổ cứng.
+   - Dữ liệu nằm tại: %LOCALAPPDATA%\FurnitureHoloAI\data
+
+6. MÁY IN
+   - In hóa đơn im lặng dùng MÁY IN MẶC ĐỊNH của Windows: hãy đặt máy in hóa đơn
+     (58/80mm) làm mặc định. Chọn khổ giấy trong Cài đặt.
+
+7. GIẤY PHÉP
+   Phần mềm tự do theo GNU GPL v3 hoặc mới hơn (xem LICENSE.txt).
+   Không có bảo hành. Hóa đơn in ra là phiếu bán hàng nội bộ,
+   không phải hóa đơn điện tử theo quy định thuế.

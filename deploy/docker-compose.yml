@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# HOLO Furniture chạy trên VPS: Caddy (HTTPS tự động) -> máy chủ. Cấu hình trong file .env cạnh file này.
+# Chạy:      docker compose up -d
+# Mã khởi tạo lần đầu:  docker compose logs furniture
+# Cập nhật:  docker compose pull && docker compose up -d
+services:
+  furniture:
+    image: ghcr.io/sondv18/holo_furniture:${FU_VERSION:-0.1}
+    restart: unless-stopped
+    environment:
+      FU_PUBLIC_HOSTS: ${FU_DOMAIN:?Khai báo FU_DOMAIN trong file .env}
+      FU_EXTERNAL_BACKUP_DIR: /backup-ext
+      TZ: ${TZ:-Asia/Ho_Chi_Minh}
+    volumes:
+      - ./data:/data
+      - ./backup-ext:/backup-ext
+    # Không mở cổng máy chủ ra ngoài: chỉ Caddy truy cập được qua mạng nội bộ Docker.
+    expose:
+      - "48320"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - furniture
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      FU_DOMAIN: ${FU_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy-data:/data
+      - ./caddy-config:/config
