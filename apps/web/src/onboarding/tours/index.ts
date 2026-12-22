@@ -473,18 +473,56 @@ const fuSchedule: TourDef = {
   ],
 };
 
-export const TOURS: TourDef[] = [welcome, storeInfo, products, inventory, fleet, customers, projects, fuOrders, fuSchedule, sales, deliveries, reports, printing];
+const fuWarranty: TourDef = {
+  id: 'fu-warranty',
+  title: 'Bảo hành',
+  screen: 'Bảo hành',
+  summary: 'Phiếu bảo hành từ hạng mục đã nghiệm thu: trong hạn hay hết hạn, xếp lịch sửa, ghi kết quả và phí sửa.',
+  routes: ['/warranty'],
+  perms: ['customers.read'],
+  steps: [
+    {
+      target: 'warranty-filter',
+      route: '/warranty',
+      title: 'Tìm và lọc phiếu bảo hành',
+      body: 'Tìm theo mã phiếu, tên khách hoặc hạng mục. Mặc định hiện phiếu đang xử lý; chọn Đã sửa xong, Từ chối hoặc Tất cả để xem lại.',
+      side: 'bottom',
+    },
+    {
+      target: 'warranty-list',
+      title: 'Phiếu bảo hành',
+      body: 'Khách báo lỗi thì mở đơn nội thất, bấm Bảo hành ở hạng mục đã nghiệm thu để lập phiếu. Hạn bảo hành tính từ ngày nghiệm thu; nhãn Trong hạn hoặc Hết hạn cho biết có được sửa miễn phí không. Bấm mã đơn để mở lại đơn.',
+      side: 'top',
+    },
+    {
+      target: 'warranty-schedule',
+      optional: true,
+      title: 'Xếp lịch sửa',
+      body: 'Chọn đội và giờ đến sửa. Lịch sửa hiện chung trong Lịch giao lắp và không được trùng giờ với lịch khác của đội.',
+      side: 'left',
+    },
+    {
+      target: 'warranty-resolve',
+      optional: true,
+      title: 'Ghi kết quả',
+      body: 'Sửa xong thì ghi cách xử lý; từ chối bảo hành phải ghi lý do. Phiếu hết hạn bảo hành nhập phí sửa, số tiền tự ghi vào công nợ của khách.',
+      side: 'left',
+    },
+  ],
+};
+
+export const TOURS: TourDef[] = [welcome, storeInfo, products, inventory, fleet, customers, projects, fuOrders, fuSchedule, fuWarranty, sales, deliveries, reports, printing];
 
 /**
  * Hành trình đầy đủ theo thứ tự nghiệp vụ cửa hàng nội thất: chuẩn bị cửa hàng → hàng hóa, đơn vị, giá →
- * nhập kho → xe giao hàng → khách và công trình (đo đạc, báo giá) → đơn nội thất → lịch giao lắp → bán lẻ → giao hàng → báo cáo.
+ * nhập kho → xe giao hàng → khách và công trình (đo đạc, báo giá) → đơn nội thất → lịch giao lắp → bảo hành → bán lẻ → giao hàng → báo cáo.
  * Màn người dùng không có quyền thì tự bỏ qua (vd. thủ kho: Tổng quan → Sản phẩm → Nhập hàng → Xe → Khách → Công trình → Giao hàng).
  */
 export const FULL_JOURNEY: JourneyDef = {
   id: 'journey-full',
   title: 'Hướng dẫn đầy đủ',
-  summary: 'Đi lần lượt qua các màn chính, từ chuẩn bị cửa hàng, hàng hóa, khách và công trình tới báo giá, đơn nội thất, lịch giao lắp và báo cáo.',
-  tourIds: ['welcome', 'store-info', 'products', 'inventory', 'fleet', 'customers', 'projects', 'fu-orders', 'fu-schedule', 'sales', 'deliveries', 'reports'],
+  summary: 'Đi lần lượt qua các màn chính, từ chuẩn bị cửa hàng, hàng hóa, khách và công trình tới báo giá, đơn nội thất, lịch giao lắp, bảo hành và báo cáo.',
+  tourIds: ['welcome', 'store-info', 'products', 'inventory', 'fleet', 'customers', 'projects', 'fu-orders', 'fu-schedule', 'fu-warranty', 'sales', 'deliveries', 'reports'],
   autoStartRoles: ['admin'],
 };
 export const JOURNEYS: JourneyDef[] = [FULL_JOURNEY];

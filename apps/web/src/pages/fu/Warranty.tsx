@@ -25,7 +25,7 @@ export default function Warranty() {
   return (
     <div>
       <PageHeader title={t('Bảo hành')}>{t('Tiếp nhận bảo hành từ hạng mục đã nghiệm thu trong màn chi tiết đơn nội thất.')}</PageHeader>
-      <div className="mb-3 flex flex-wrap gap-2">
+      <div className="mb-3 flex flex-wrap gap-2" data-tour="warranty-filter">
         <Input className="w-72" placeholder={t('Tìm phiếu, khách, hạng mục…')} value={q} onChange={(e) => setQ(e.target.value)} />
         <Select className="w-48" value={status} onChange={(e) => setStatus(e.target.value)}>
           <option value="active">{t('Đang xử lý')}</option>
@@ -34,54 +34,56 @@ export default function Warranty() {
           <option value="">{t('Tất cả')}</option>
         </Select>
       </div>
-      <Table
-        rows={list.data ?? []}
-        rowKey={(r) => r.id}
-        empty={t('Không có phiếu bảo hành')}
-        columns={[
-          {
-            key: 'c',
-            header: t('Phiếu'),
-            primary: true,
-            render: (r) => (
-              <div>
+      <div data-tour="warranty-list">
+        <Table
+          rows={list.data ?? []}
+          rowKey={(r) => r.id}
+          empty={t('Không có phiếu bảo hành')}
+          columns={[
+            {
+              key: 'c',
+              header: t('Phiếu'),
+              primary: true,
+              render: (r) => (
                 <div>
-                  <span className="font-mono text-xs">{r.code}</span> · {r.itemName}
-                </div>
-                <div className="text-xs text-slate-500">
-                  <Link className="text-brand-700 hover:underline" to={`/orders/${r.orderId}`}>
-                    {r.orderCode}
-                  </Link>{' '}
-                  · {r.customerName}
-                  {r.customerPhone ? ` · ${r.customerPhone}` : ''}
-                </div>
-              </div>
-            ),
-          },
-          { key: 'i', header: t('Lỗi'), render: (r) => r.issue },
-          { key: 'd', header: t('Ngày báo'), render: (r) => dtl(r.reportedAt) },
-          { key: 'w', header: t('Hạn bảo hành'), render: (r) => <Badge color={r.inWarranty ? 'green' : 'red'}>{r.inWarranty ? t('Trong hạn') : t('Hết hạn')}</Badge> },
-          { key: 's', header: t('Trạng thái'), render: (r) => <div>{lbl(CLAIM_STATUS_LABEL, r.status)}{r.resolution && <div className="text-xs text-slate-500">{r.resolution}</div>}{r.chargeMinor > 0 && <div className="text-xs">{t('Phí sửa')}: {money(r.chargeMinor)}</div>}</div> },
-          {
-            key: 'a',
-            header: '',
-            render: (r) =>
-              can('warranty.manage') &&
-              (r.status === 'open' || r.status === 'scheduled') && (
-                <div className="flex gap-1">
-                  {r.status === 'open' && (
-                    <Button size="sm" variant="outline" onClick={() => setSched(r)}>
-                      {t('Xếp lịch sửa')}
-                    </Button>
-                  )}
-                  <Button size="sm" variant="ghost" onClick={() => setResolve(r)}>
-                    {t('Ghi kết quả')}
-                  </Button>
+                  <div>
+                    <span className="font-mono text-xs">{r.code}</span> · {r.itemName}
+                  </div>
+                  <div className="text-xs text-slate-500">
+                    <Link className="text-brand-700 hover:underline" to={`/orders/${r.orderId}`}>
+                      {r.orderCode}
+                    </Link>{' '}
+                    · {r.customerName}
+                    {r.customerPhone ? ` · ${r.customerPhone}` : ''}
+                  </div>
                 </div>
               ),
-          },
-        ]}
-      />
+            },
+            { key: 'i', header: t('Lỗi'), render: (r) => r.issue },
+            { key: 'd', header: t('Ngày báo'), render: (r) => dtl(r.reportedAt) },
+            { key: 'w', header: t('Hạn bảo hành'), render: (r) => <Badge color={r.inWarranty ? 'green' : 'red'}>{r.inWarranty ? t('Trong hạn') : t('Hết hạn')}</Badge> },
+            { key: 's', header: t('Trạng thái'), render: (r) => <div>{lbl(CLAIM_STATUS_LABEL, r.status)}{r.resolution && <div className="text-xs text-slate-500">{r.resolution}</div>}{r.chargeMinor > 0 && <div className="text-xs">{t('Phí sửa')}: {money(r.chargeMinor)}</div>}</div> },
+            {
+              key: 'a',
+              header: '',
+              render: (r) =>
+                can('warranty.manage') &&
+                (r.status === 'open' || r.status === 'scheduled') && (
+                  <div className="flex gap-1">
+                    {r.status === 'open' && (
+                      <Button size="sm" variant="outline" data-tour="warranty-schedule" onClick={() => setSched(r)}>
+                        {t('Xếp lịch sửa')}
+                      </Button>
+                    )}
+                    <Button size="sm" variant="ghost" data-tour="warranty-resolve" onClick={() => setResolve(r)}>
+                      {t('Ghi kết quả')}
+                    </Button>
+                  </div>
+                ),
+            },
+          ]}
+        />
+      </div>
       {sched && <SchedDialog claim={sched} onClose={() => setSched(null)} onDone={refresh} />}
       {resolve && <ResolveDialog claim={resolve} onClose={() => setResolve(null)} onDone={refresh} />}
     </div>

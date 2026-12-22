@@ -250,8 +250,28 @@ const en: Record<string, string> = {
     'Jobs per day',
   'Mỗi lịch ghi đội, giờ, hạng mục. Bấm dấu tích khi xong, đổi lịch hoặc hủy lịch phải ghi lý do. Một đội không nhận hai lịch trùng giờ.':
     'Each job shows the team, time and items. Click the tick when done; rescheduling or cancelling needs a reason. A team cannot take two overlapping jobs.',
-  'Đi lần lượt qua các màn chính, từ chuẩn bị cửa hàng, hàng hóa, khách và công trình tới báo giá, đơn nội thất, lịch giao lắp và báo cáo.':
-    'Walk through the main screens in order, from store setup, products, customers and projects to quotes, furniture orders, the installation schedule and reports.',
+  'Đi lần lượt qua các màn chính, từ chuẩn bị cửa hàng, hàng hóa, khách và công trình tới báo giá, đơn nội thất, lịch giao lắp, bảo hành và báo cáo.':
+    'Walk through the main screens in order, from store setup, products, customers and projects to quotes, furniture orders, the installation schedule, warranty and reports.',
+  'Bảo hành':
+    'Warranty',
+  'Phiếu bảo hành từ hạng mục đã nghiệm thu: trong hạn hay hết hạn, xếp lịch sửa, ghi kết quả và phí sửa.':
+    'Warranty claims for accepted items: in or out of warranty, repair scheduling, outcome and repair fee.',
+  'Tìm và lọc phiếu bảo hành':
+    'Search and filter warranty claims',
+  'Tìm theo mã phiếu, tên khách hoặc hạng mục. Mặc định hiện phiếu đang xử lý; chọn Đã sửa xong, Từ chối hoặc Tất cả để xem lại.':
+    'Search by claim code, customer name or item. Open claims are shown by default; choose Fixed, Rejected or All to look back.',
+  'Phiếu bảo hành':
+    'Warranty claims',
+  'Khách báo lỗi thì mở đơn nội thất, bấm Bảo hành ở hạng mục đã nghiệm thu để lập phiếu. Hạn bảo hành tính từ ngày nghiệm thu; nhãn Trong hạn hoặc Hết hạn cho biết có được sửa miễn phí không. Bấm mã đơn để mở lại đơn.':
+    'When a customer reports a defect, open the furniture order and click Warranty on an accepted item to create a claim. The warranty runs from the acceptance date; the In warranty or Expired label tells you whether the repair is free. Click the order code to open the order.',
+  'Xếp lịch sửa':
+    'Schedule repair',
+  'Chọn đội và giờ đến sửa. Lịch sửa hiện chung trong Lịch giao lắp và không được trùng giờ với lịch khác của đội.':
+    'Choose the team and repair time. Repair jobs appear in the installation schedule and cannot overlap the team\'s other jobs.',
+  'Ghi kết quả':
+    'Record outcome',
+  'Sửa xong thì ghi cách xử lý; từ chối bảo hành phải ghi lý do. Phiếu hết hạn bảo hành nhập phí sửa, số tiền tự ghi vào công nợ của khách.':
+    'When fixed, note how it was handled; rejecting a claim needs a reason. For expired claims enter the repair fee; it is posted to the customer\'s debt automatically.',
 };
 
 export default en;

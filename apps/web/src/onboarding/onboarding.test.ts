@@ -111,7 +111,7 @@ describe('Registry: lọc theo vai trò / quyền / màn', () => {
   const ids = (v: Viewer) => visibleTours(TOURS, v).map((t) => t.id);
 
   it('thu ngân chỉ thấy tour màn mình được dùng', () => {
-    expect(ids(viewer('cashier')).sort()).toEqual(['customers', 'deliveries', 'fu-orders', 'fu-schedule', 'projects', 'sales', 'welcome'].sort());
+    expect(ids(viewer('cashier')).sort()).toEqual(['customers', 'deliveries', 'fu-orders', 'fu-schedule', 'fu-warranty', 'projects', 'sales', 'welcome'].sort());
   });
   it('quản lý không thấy tour cần quyền cài đặt', () => {
     const m = ids(viewer('manager'));
@@ -160,11 +160,11 @@ describe('Hành trình liền mạch qua nhiều màn', () => {
   const t = (id: string) => TOURS.find((x) => x.id === id)!;
 
   it('thứ tự nghiệp vụ; màn không có quyền bị bỏ qua', () => {
-    expect(ids(viewer('admin'))).toEqual(['welcome', 'store-info', 'products', 'inventory', 'fleet', 'customers', 'projects', 'fu-orders', 'fu-schedule', 'sales', 'deliveries', 'reports']);
-    expect(ids(viewer('manager'))).toEqual(['welcome', 'products', 'inventory', 'fleet', 'customers', 'projects', 'fu-orders', 'fu-schedule', 'sales', 'deliveries', 'reports']);
-    expect(ids(viewer('cashier'))).toEqual(['welcome', 'customers', 'projects', 'fu-orders', 'fu-schedule', 'sales', 'deliveries']);
-    expect(ids(viewer('storekeeper'))).toEqual(['welcome', 'inventory', 'fleet', 'customers', 'projects', 'fu-orders', 'fu-schedule', 'deliveries']);
-    expect(ids(viewer('accountant'))).toEqual(['welcome', 'customers', 'projects', 'fu-orders', 'fu-schedule', 'deliveries', 'reports']);
+    expect(ids(viewer('admin'))).toEqual(['welcome', 'store-info', 'products', 'inventory', 'fleet', 'customers', 'projects', 'fu-orders', 'fu-schedule', 'fu-warranty', 'sales', 'deliveries', 'reports']);
+    expect(ids(viewer('manager'))).toEqual(['welcome', 'products', 'inventory', 'fleet', 'customers', 'projects', 'fu-orders', 'fu-schedule', 'fu-warranty', 'sales', 'deliveries', 'reports']);
+    expect(ids(viewer('cashier'))).toEqual(['welcome', 'customers', 'projects', 'fu-orders', 'fu-schedule', 'fu-warranty', 'sales', 'deliveries']);
+    expect(ids(viewer('storekeeper'))).toEqual(['welcome', 'inventory', 'fleet', 'customers', 'projects', 'fu-orders', 'fu-schedule', 'fu-warranty', 'deliveries']);
+    expect(ids(viewer('accountant'))).toEqual(['welcome', 'customers', 'projects', 'fu-orders', 'fu-schedule', 'fu-warranty', 'deliveries', 'reports']);
     expect(journeySegments({ id: 'x', title: '', summary: '', tourIds: ['khong-co', 'sales'] }, TOURS, viewer('cashier')).map((x) => x.id)).toEqual(['sales']);
   });
 
@@ -184,7 +184,7 @@ describe('Hành trình liền mạch qua nhiều màn', () => {
     expect(segmentForRoute(segs, '/receipts')).toBe(3);
     expect(segmentForRoute(segs, '/')).toBe(0);
     expect(segmentForRoute(segs, '/customers')).toBe(5);
-    expect(segmentForRoute(segs, '/deliveries')).toBe(10);
+    expect(segmentForRoute(segs, '/deliveries')).toBe(11);
     expect(segmentForRoute(segs, '/users')).toBe(-1);
     // đang ở /inventory: bỏ các bước của /receipts trong cùng màn
     const inv = t('inventory');
@@ -204,8 +204,8 @@ describe('Hành trình liền mạch qua nhiều màn', () => {
     const sales = t('sales');
     const last = sales.steps.length - 1;
     expect(sales.steps[last]!.device).toBe('desktop');
-    expect(resumePosition(segs, r('sales', last), false, FULL_JOURNEY.id)).toEqual({ seg: 10, step: 0 });
-    expect(resumePosition(segs, r('sales', last), true, FULL_JOURNEY.id)).toEqual({ seg: 9, step: last });
+    expect(resumePosition(segs, r('sales', last), false, FULL_JOURNEY.id)).toEqual({ seg: 11, step: 0 });
+    expect(resumePosition(segs, r('sales', last), true, FULL_JOURNEY.id)).toEqual({ seg: 10, step: last });
     const cashier = journeySegments(FULL_JOURNEY, TOURS, viewer('cashier'));
     expect(resumePosition(cashier, r('products', 1), true, FULL_JOURNEY.id)).toBeNull();
     expect(resumePosition(segs, r('products', 1), true, 'khac')).toBeNull();
