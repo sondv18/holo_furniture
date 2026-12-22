@@ -34,11 +34,14 @@ export const Button = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLBut
   },
 );
 
+// Ô nhập rộng hết chỗ, trừ khi truyền độ rộng riêng (w-72…).
+const fullUnlessWidth = (className?: string) => (/(^|\s)w-/.test(className ?? '') ? '' : 'w-full');
+
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Input({ className, ...rest }, ref) {
   return (
     <input
       ref={ref}
-      className={cx('h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 disabled:bg-slate-100', className)}
+      className={cx('h-10', fullUnlessWidth(className), 'rounded-md border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 disabled:bg-slate-100', className)}
       {...rest}
     />
   );
@@ -50,7 +53,7 @@ export function Textarea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement
 
 export function Select({ className, children, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <select className={cx('h-10 w-full rounded-md border border-slate-300 bg-white px-2 text-sm outline-none focus:border-brand-500', className)} {...rest}>
+    <select className={cx('h-10', fullUnlessWidth(className), 'rounded-md border border-slate-300 bg-white px-2 text-sm outline-none focus:border-brand-500', className)} {...rest}>
       {children}
     </select>
   );
