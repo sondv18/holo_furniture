@@ -30,7 +30,7 @@ Không thu phí tháng, không giới hạn số công trình hay số đơn. T�
 – In báo giá, biên bản nghiệm thu, hóa đơn; tự động sao lưu ra USB
 – Phân quyền chủ cửa hàng / quản lý / tư vấn bán hàng / điều phối lắp đặt / kế toán
 – Chế độ tối, đổi màu giao diện theo ý thích
-🛠️ Muốn thêm tính năng? Tải mã nguồn về, mở bằng công cụ lập trình AI bạn thích, mô tả bằng tiếng Việt điều bạn cần, ví dụ "thêm định mức vật tư cho tủ bếp, tự trừ ván và bản lề khi sản xuất". Mã nguồn mở theo giấy phép GPL-3.0.
+🛠️ Muốn thêm tính năng? Tải mã nguồn về, mở bằng công cụ lập trình AI bạn thích, mô tả bằng tiếng Việt điều bạn cần, ví dụ: thêm định mức vật tư cho tủ bếp, tự trừ ván và bản lề khi sản xuất. Mã nguồn mở theo giấy phép GPL-3.0.
 👉 Tải về và xem hướng dẫn: https://github.com/sondv18/holo_furniture/releases
 Cửa hàng của bạn đang theo dõi báo giá và lịch lắp bằng sổ tay hay phần mềm nào? Cần thêm tính năng gì? Bình luận bên dưới nhé 👇
 #PhanMemNoiThat #NoiThat #XuongNoiThat #MienPhi #MaNguonMo #VibeCode #HOLOFurniture
