@@ -18,8 +18,8 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("HOLO Furniture")]
 [assembly: AssemblyDescription("Phan mem quan ly cua hang noi that - GPL-3.0-or-later")]
 [assembly: AssemblyCopyright("HOLO Furniture contributors - GPL-3.0-or-later")]
-[assembly: AssemblyVersion("0.1.0.0")]
-[assembly: AssemblyFileVersion("0.1.0.0")]
+[assembly: AssemblyVersion("0.1.1.0")]
+[assembly: AssemblyFileVersion("0.1.1.0")]
 
 namespace FurnitureHoloAI
 {
