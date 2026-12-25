@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; Bộ cài HOLO Furniture - cài theo người dùng (không cần quyền Administrator)
-; Build: makensis /DVERSION=0.1.3 /DSRCDIR=..\release\FurnitureHoloAI /DOUTFILE=..\release\FurnitureHoloAI-0.1.3-Setup.exe FurnitureHoloAI.nsi
+; Build: makensis /DVERSION=0.1.4 /DSRCDIR=..\release\FurnitureHoloAI /DOUTFILE=..\release\FurnitureHoloAI-0.1.4-Setup.exe FurnitureHoloAI.nsi
 Unicode true
 ManifestDPIAware true
 RequestExecutionLevel user
