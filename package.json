@@ -1,6 +1,6 @@
 {
   "name": "furniture-holoai",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "type": "module",
   "description": "HOLO Furniture - phần mềm quản lý cửa hàng nội thất: đo đạc, báo giá, đơn đặt, giao lắp, nghiệm thu, bảo hành; chạy trên 1 máy Windows hoặc trên máy chủ (VPS)",
